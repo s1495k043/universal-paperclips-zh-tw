@@ -1,0 +1,1345 @@
+/* ============================================================
+   Universal Paperclips 繁中版 UI
+   設計路線：淺色暖灰底 + 白色卡片 + 深色 console，單一路線貫徹。
+   相容原則：
+   - 原版所有 selector 全部保留（不改名、不刪除），只調整樣式值並新增 selector。
+   - JS 以 element.style.display = "" / "none" 控制顯示（main.js 大量使用），
+     因此遊戲區塊在 CSS 中絕不預設 display:none，否則 JS 的 "" 無法還原顯示。
+     例外只有 #mobile（手機接管頁，已改為永遠不顯示，改走響應式單欄）。
+   - JS 以 disabled 屬性控制按鈕（.button2 / .projectButton），
+     以 style.visibility / style.opacity 控制 blink 與 qChip，
+     以 style.backgroundColor 控制策略表 payoff 格 —— 這些都不用 !important 蓋掉。
+   - 無外部資源：字體只用系統堆疊，不引用外部字體檔。
+   ============================================================ */
+
+:root {
+  --bg: #f2efe7;
+  --surface: #ffffff;
+  --surface-warm: #fbf7ee;
+  --surface-sunken: #f4f0e4;
+  --ink: #28231b;
+  --ink-soft: #4c463b;
+  --muted: #7d7565;
+  --border: #e3dcc9;
+  --border-strong: #cdbfa1;
+  --accent: #a86a12;
+  --accent-hover: #8d580c;
+  --accent-soft: #f6ead2;
+  --console-bg: #211d16;
+  --console-ink: #f5efdf;
+  --console-old: #a79d88;
+  --radius: 14px;
+  --radius-sm: 9px;
+  --shadow-card: 0 1px 2px rgba(74, 60, 32, 0.05),
+                 0 14px 30px -22px rgba(74, 60, 32, 0.38);
+  --shadow-btn: 0 1px 2px rgba(74, 60, 32, 0.10);
+  --focus-ring: 0 0 0 3px rgba(168, 106, 18, 0.38);
+  --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei",
+               system-ui, sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, "Noto Sans Mono CJK TC",
+               "Microsoft JhengHei", monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+}
+
+::selection {
+  background: var(--accent-soft);
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: var(--accent-hover);
+}
+
+/* 鍵盤焦點：所有互動元素一致的焦點環 */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  box-shadow: var(--focus-ring);
+}
+
+button,
+select,
+input {
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  color: inherit;
+}
+
+select {
+  min-height: 36px;
+  padding: 5px 8px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+select:hover {
+  border-color: var(--accent);
+}
+
+/* ---------- 頁面骨架 ---------- */
+
+#page {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 20px 20px 48px;
+}
+
+/* 欄位用 float 排版（DOM 無 wrapper），以 clearfix 收尾 */
+#page::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+/* 載入遮罩：JS 載入完成後以 style.display="none" 移除 */
+#cover {
+  position: fixed;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  background-color: var(--bg);
+  z-index: 200;
+}
+
+/* HypnoDrone 事件全螢幕字：JS 以 display "" / "none" 閃爍切換 */
+#hypnoDroneEventDiv {
+  background: #14110c;
+  width: 100%;
+  border-radius: var(--radius);
+  margin-bottom: 16px;
+  padding: 24px 16px;
+  text-align: center;
+  overflow: hidden;
+}
+
+p.hypnoDrone {
+  font-family: var(--font-sans);
+  font-size: clamp(44px, 11vw, 132px);
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.15;
+  margin: 0;
+}
+
+/* ---------- Console（sticky 固定頂部，高度受控可捲動） ---------- */
+
+#consoleDiv {
+  position: sticky;
+  top: 14px;
+  z-index: 60;
+  background: var(--console-bg);
+  color: var(--console-ink);
+  width: 100%;
+  border: 1px solid #3a3428;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  padding: 14px 18px;
+  max-height: 176px;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+}
+
+p.console {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--console-ink);
+  margin: 0;
+}
+
+p.consoleOld {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--console-old);
+  margin: 0 0 2px;
+}
+
+/* console 右上角商店連結（原版 .shop 的 top/right 無單位而失效，
+   這裡給正確定位，相對於 sticky 的 #consoleDiv） */
+.shop {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  z-index: 1;
+  background-color: rgba(246, 234, 210, 0.12);
+  border: 1px solid rgba(246, 234, 210, 0.28);
+  border-radius: var(--radius-sm);
+  padding: 6px 10px;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  line-height: 1.5;
+  text-align: right;
+  color: var(--console-old);
+}
+
+.shop a {
+  color: #eec27a;
+}
+
+/* console 游標閃爍（原版只有 -webkit- 前綴，補標準寫法） */
+.pulsate {
+  -webkit-animation: pulsate 0.5s ease-out;
+  -webkit-animation-iteration-count: infinite;
+  animation: pulsate 0.5s ease-out;
+  animation-iteration-count: infinite;
+  opacity: 0;
+}
+
+@-webkit-keyframes pulsate {
+  0% { opacity: 0; }
+  50% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes pulsate {
+  0% { opacity: 0; }
+  50% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* ---------- 頂部統計（迴紋針總數 / Prestige） ---------- */
+
+/* 原版 selector 拼字為 #topDIv（與 HTML 的 topDiv 不符、實際未生效），
+   依「不改名」原則保留，並在下方新增正確的 #topDiv。 */
+#topDIv {
+  float: left;
+  width: 100%;
+}
+
+#topDiv {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin: 18px 2px 16px;
+}
+
+/* 迴紋針總數在左、prestige 膠囊靠右（DOM 順序相反，用 order 調整） */
+#topDiv > .toolTip {
+  order: -1;
+}
+
+h2 {
+  margin: 0;
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+}
+
+#clips {
+  color: var(--accent);
+}
+
+/* JS 以 display "" / "none" 切換，故不預設 display 值 */
+#prestigeDiv {
+  margin-left: auto;
+  background-color: var(--accent-soft);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 14px;
+  font-size: 13px;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+/* ---------- 三欄佈局 ---------- */
+
+#leftColumn {
+  float: left;
+  width: calc(30% - 11px);
+}
+
+#middleColumn {
+  float: left;
+  width: calc(31% - 11px);
+  margin-left: 16px;
+}
+
+#rightColumn {
+  float: left;
+  width: calc(39% - 10px);
+  margin-left: 16px;
+}
+
+/* ---------- 卡片化區塊 ----------
+   display:flow-root 用來包住內部 float（投資/錦標賽等），
+   JS 的 style.display="" 會還原為 flow-root、"none" 照常隱藏。 */
+
+#creationDiv,
+#wireProductionDiv,
+#spaceDiv,
+#businessDiv,
+#manufacturingDiv,
+#compDiv,
+#projectsDiv,
+#powerDiv,
+#battleCanvasDiv,
+#honorDiv,
+#investmentEngineUpgrade,
+#tournamentManagement,
+.engine,
+.engine2 {
+  display: flow-root;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  padding: 16px;
+  margin: 0 0 16px;
+}
+
+#honorDiv {
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+/* 巢狀子卡片（Swarm / 量子運算，在 #compDiv 內） */
+.swarmEngine {
+  display: flow-root;
+  background: var(--surface-warm);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin: 12px 0;
+}
+
+.qEngine {
+  display: flow-root;
+  background: var(--surface-warm);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin: 0 0 12px;
+  min-height: 70px;
+}
+
+/* 區塊標題：HTML 以 <b>標題</b><br /><hr> 呈現，統一成小標籤風格 */
+#creationDiv > b,
+#wireProductionDiv > b,
+#spaceDiv > b,
+#businessDiv > b,
+#manufacturingDiv > b,
+#compDiv > b,
+#projectsDiv > b,
+#powerDiv > b,
+.swarmEngine > b,
+.qEngine > b,
+.engine .engineText > b,
+.engine2 .engineText > b,
+#battleInterfaceDiv > b {
+  display: inline-block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+hr {
+  display: block;
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 2px 0 12px;
+}
+
+hr.short {
+  width: 60%;
+  margin-left: 0;
+}
+
+/* ---------- 內文小字級段落 ---------- */
+
+p.clean {
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  margin: 1px 0 0;
+}
+
+p.clean2 {
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  margin: 0;
+}
+
+p.clean3 {
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  margin: 2px 0 5px;
+}
+
+.engineText {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.engineText1 {
+  margin: 0 0 0 5px;
+}
+
+/* HTML 中 increaseProbeTrustDiv / increaseMaxTrustDiv 用的是小寫
+   class="enginetext1"（與 .engineText1 大小寫不符、原版未生效），
+   新增小寫 selector 讓它生效，原 selector 仍保留在上方。 */
+.enginetext1 {
+  margin: 0;
+}
+
+.engineText2 {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.engineText3 {
+  margin: 10px 0 0 5px;
+  line-height: 1.6;
+}
+
+.engineText4 {
+  margin: 10px 0 0 5px;
+}
+
+.engineText5 {
+  margin: 0 0 6px;
+}
+
+.engineText6 {
+  margin: 0;
+  vertical-align: baseline;
+  font-weight: 600;
+}
+
+.engineText7 {
+  margin: 0;
+  vertical-align: baseline;
+}
+
+.engineText8 {
+  margin: 6px 0 0;
+  font-size: 13.5px;
+  color: var(--ink-soft);
+}
+
+.engineText9 {
+  display: inline-block;
+  margin-top: 1px;
+  font-weight: 600;
+}
+
+.engineText10 {
+  display: inline-block;
+  line-height: 1.4;
+  vertical-align: baseline;
+  font-weight: 600;
+}
+
+/* ---------- 按鈕 ---------- */
+
+/* 主要小按鈕（全遊戲絕大多數操作） */
+.button2 {
+  appearance: none;
+  min-height: 36px;
+  padding: 7px 13px;
+  background: linear-gradient(180deg, #ffffff, var(--surface-warm));
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-btn);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.3;
+  text-decoration: none;
+  vertical-align: middle;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease,
+              box-shadow 0.15s ease, transform 0.05s ease, opacity 0.15s ease;
+}
+
+.button2:hover {
+  background: #ffffff;
+  border-color: var(--accent);
+  box-shadow: 0 2px 6px rgba(74, 60, 32, 0.14);
+}
+
+.button2:active {
+  background: var(--accent-soft);
+  border-color: var(--accent-hover);
+  box-shadow: none;
+  transform: translateY(1px);
+}
+
+/* JS 以 disabled 屬性切換：明顯變灰、不可點（原版白邊在白底幾乎看不見） */
+.button2:disabled {
+  background: var(--surface-sunken);
+  border-color: var(--border);
+  box-shadow: none;
+  color: var(--muted);
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* .button 原版大按鈕（目前 HTML 未使用，保留同風格以防 JS/未來使用） */
+.button {
+  appearance: none;
+  min-height: 48px;
+  padding: 12px 25px;
+  background: linear-gradient(180deg, #ffffff, var(--surface-warm));
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  box-shadow: var(--shadow-btn);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.3;
+  text-decoration: none;
+  vertical-align: middle;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease,
+              box-shadow 0.15s ease, transform 0.05s ease, opacity 0.15s ease;
+}
+
+.button:hover {
+  background: #ffffff;
+  border-color: var(--accent);
+  box-shadow: 0 2px 6px rgba(74, 60, 32, 0.14);
+}
+
+.button:active {
+  background: var(--accent-soft);
+  border-color: var(--accent-hover);
+  box-shadow: none;
+  transform: translateY(1px);
+}
+
+.button:disabled {
+  background: var(--surface-sunken);
+  border-color: var(--border);
+  box-shadow: none;
+  color: var(--muted);
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* 主按鈕：製作迴紋針（左欄頂部，獨立於卡片外） */
+#btnMakePaperclip {
+  width: 100%;
+  min-height: 58px;
+  margin-bottom: 4px;
+  background: linear-gradient(180deg, #c07f1d, var(--accent));
+  border-color: var(--accent-hover);
+  border-radius: var(--radius);
+  box-shadow: 0 6px 16px -8px rgba(141, 88, 12, 0.65);
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+#btnMakePaperclip:hover {
+  background: linear-gradient(180deg, #cd8a26, #b27314);
+  border-color: var(--accent-hover);
+}
+
+#btnMakePaperclip:active {
+  background: var(--accent-hover);
+}
+
+#btnMakePaperclip:disabled {
+  background: var(--surface-sunken);
+  border-color: var(--border);
+  box-shadow: none;
+  color: var(--muted);
+}
+
+/* 個別按鈕尺寸（原版固定寬度改為最小寬度，容納繁中標籤） */
+#btnMakeProbe {
+  margin-bottom: 4px;
+}
+
+#btnAddProc {
+  min-width: 104px;
+  margin-bottom: 4px;
+}
+
+#btnAddMem {
+  min-width: 104px;
+}
+
+#btnEntertainSwarm {
+  margin-top: 4px;
+  margin-bottom: 4px;
+}
+
+#btnSynchSwarm {
+  margin-top: 4px;
+  margin-bottom: 4px;
+}
+
+/* +10 / +100 / +1k 批次按鈕 */
+#harvesterMultiButtons,
+#wireDroneMultiButtons,
+#farmMultiButtons,
+#batteryMultiButtons {
+  margin-bottom: 4px;
+}
+
+#harvesterMultiButtons .button2,
+#wireDroneMultiButtons .button2,
+#farmMultiButtons .button2,
+#batteryMultiButtons .button2 {
+  min-width: 54px;
+  margin-right: 4px;
+}
+
+/* 探測器設計的 < > 調整鈕 */
+#probeDesignDiv .button2 {
+  min-width: 38px;
+  padding-left: 8px;
+  padding-right: 8px;
+  margin-bottom: 6px;
+}
+
+#wireBuyerDiv {
+  margin-bottom: 6px;
+}
+
+#feedButtonDiv {
+  margin-top: 8px;
+}
+
+#combatButtonDiv {
+  margin-top: 0;
+}
+
+#qCompDisplay {
+  margin-left: 6px;
+  font-weight: 600;
+}
+
+/* ---------- Project 按鈕 ----------
+   JS 動態建立（main.js displayProjects）：
+   <button class="projectButton"><span style="font-weight:bold">標題</span>
+   (成本)<div></div>說明</button>，disabled 屬性表示買不起。
+   排版：標題獨立一行、成本接在標題下、說明再下一段。 */
+
+.projectButton {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 64px;
+  margin-bottom: 10px;
+  padding: 12px 14px;
+  background: var(--surface-warm);
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  box-shadow: var(--shadow-btn);
+  color: var(--ink);
+  font-size: 13.5px;
+  line-height: 1.5;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease,
+              box-shadow 0.15s ease, transform 0.05s ease, opacity 0.15s ease;
+}
+
+/* 標題（JS 已 inline font-weight:bold，這裡補字級與間距） */
+.projectButton > span {
+  display: block;
+  font-size: 15px;
+  line-height: 1.4;
+  margin-bottom: 1px;
+}
+
+/* 成本與說明之間的 JS 空 div，當作間隔 */
+.projectButton > div {
+  height: 5px;
+}
+
+.projectButton:hover {
+  background: #ffffff;
+  border-color: var(--accent);
+  box-shadow: 0 4px 12px -6px rgba(74, 60, 32, 0.35);
+  transform: translateY(-1px);
+}
+
+.projectButton:active {
+  background: var(--accent-soft);
+  border-color: var(--accent-hover);
+  box-shadow: none;
+  transform: translateY(0);
+}
+
+/* 買不起：整張變灰但標題/成本仍可讀（原版 border:none 幾乎消失） */
+.projectButton:disabled {
+  background: var(--surface-sunken);
+  border: 1px solid var(--border);
+  box-shadow: none;
+  color: var(--muted);
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ---------- Tooltip（三種原版變體，統一深色膠囊） ---------- */
+
+.toolTip {
+  position: relative;
+  display: inline-block;
+}
+
+.toolTip .toolTipText {
+  visibility: hidden;
+  position: absolute;
+  z-index: 70;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 240px;
+  background-color: #2b2620;
+  color: #ffffff;
+  text-align: center;
+  font-size: 12.5px;
+  line-height: 1.45;
+  padding: 6px 10px;
+  border-radius: 8px;
+  box-shadow: 0 6px 16px -6px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+
+.toolTip:hover .toolTipText,
+.toolTip:focus-within .toolTipText {
+  visibility: visible;
+  opacity: 1;
+}
+
+.toolTip2 {
+  position: relative;
+  display: inline-block;
+  margin: 4px 0 6px 6px;
+  vertical-align: middle;
+}
+
+.toolTip2 .toolTipText2 {
+  visibility: hidden;
+  position: absolute;
+  z-index: 70;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 240px;
+  background-color: #2b2620;
+  color: #ffffff;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  line-height: 1.45;
+  padding: 6px 10px;
+  border-radius: 8px;
+  box-shadow: 0 6px 16px -6px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+
+.toolTip2:hover .toolTipText2,
+.toolTip2:focus-within .toolTipText2 {
+  visibility: visible;
+  opacity: 1;
+}
+
+.toolTip3 {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 6px;
+}
+
+.toolTip3 .toolTipText3 {
+  visibility: hidden;
+  position: absolute;
+  z-index: 70;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 240px;
+  background-color: #2b2620;
+  color: #ffffff;
+  text-align: center;
+  font-size: 12.5px;
+  line-height: 1.45;
+  padding: 6px 10px;
+  border-radius: 8px;
+  box-shadow: 0 6px 16px -6px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+
+.toolTip3:hover .toolTipText3,
+.toolTip3:focus-within .toolTipText3 {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* ---------- 計算資源 / Swarm / 量子 ---------- */
+
+#processorDisplay {
+  display: inline-block;
+  vertical-align: baseline;
+  min-height: 22px;
+}
+
+#memoryDisplay {
+  display: inline-block;
+  vertical-align: baseline;
+  min-height: 22px;
+}
+
+/* 原版 slider 用絕對定位硬排；改 flex，JS display="" 還原 flex */
+#swarmSliderDiv {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin: 4px 0 12px;
+}
+
+#sliderLabelWork {
+  flex: none;
+  font-size: 13.5px;
+  color: var(--ink-soft);
+}
+
+#swarmSlider {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+#sliderLabelThink {
+  flex: none;
+  font-size: 13.5px;
+  color: var(--ink-soft);
+}
+
+.slider {
+  width: 100%;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+/* 量子晶片：JS 以 style.opacity 控制亮度，底色保持深色 */
+.qChip {
+  float: left;
+  width: 22px;
+  height: 22px;
+  margin: 2px 4px 8px 0;
+  background-color: #2b2620;
+  border-radius: 5px;
+}
+
+/* ---------- 投資 / 策略錦標賽 ---------- */
+
+#investmentDiv1 {
+  float: left;
+  width: 96px;
+  line-height: 1.4;
+}
+
+#investmentDiv2 {
+  float: left;
+  width: calc(100% - 108px);
+  margin: 0 0 0 12px;
+}
+
+/* stratDiv1/2 目前 HTML 未使用（原版遺留），保留對應排版 */
+#stratDiv1 {
+  float: left;
+  width: 95px;
+  line-height: 1.4;
+}
+
+#stratDiv2 {
+  float: left;
+  width: calc(100% - 107px);
+  margin: 0 0 0 12px;
+}
+
+#vertPad {
+  float: left;
+  width: 35%;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+}
+
+#vertStrat {
+  float: right;
+  width: 65%;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+}
+
+#horizStrat {
+  float: left;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 25%;
+  height: 56px;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+}
+
+#investmentEngineUpgrade {
+  margin-bottom: 16px;
+}
+
+#tournamentManagement {
+  margin-bottom: 16px;
+}
+
+#tournamentStuff {
+  min-height: 58px;
+}
+
+#tournamentLabel {
+  margin-bottom: 8px;
+}
+
+#autoTourneyStatusDiv {
+  float: left;
+  min-width: 36px;
+  padding-top: 7px;
+}
+
+#tourneyButton {
+  float: left;
+  margin-right: 8px;
+}
+
+#autoTourneyControl {
+  float: left;
+  margin-right: 8px;
+}
+
+#investStrat,
+#stratPicker {
+  float: right;
+  margin-left: 8px;
+}
+
+/* ---------- 表格 ---------- */
+
+table.table1 {
+  table-layout: fixed;
+  width: 100%;
+  margin: 10px 0 0;
+  border: none;
+  border-collapse: collapse;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+table.table1 th {
+  text-align: left;
+  font-weight: 600;
+  color: var(--muted);
+  padding: 4px 6px;
+  border-bottom: 1px solid var(--border);
+}
+
+table.table1 td {
+  padding: 4px 6px;
+  overflow-wrap: anywhere;
+}
+
+table.table1 tr:nth-child(even) {
+  background-color: var(--surface-warm);
+}
+
+table.table2 {
+  border-collapse: collapse;
+  width: 70%;
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+table.table3 {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 8px 0 0;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+table.table3 td {
+  padding: 3px 6px;
+}
+
+table.table2 td:nth-child(1) {
+  width: 45px;
+  text-align: right;
+  padding-right: 6px;
+  border-left: none;
+  border-top: none;
+  border-bottom: none;
+  font-weight: 700;
+}
+
+/* 原版 selector 語法無效（瀏覽器會整條丟棄），依保留原則原樣留著 */
+table.table2 td:nth-child(n>1) {
+  table-layout: fixed;
+}
+
+/* payoff 格底色由 JS inline style.backgroundColor 控制（white/LightGrey），
+   這裡不設 background，避免蓋掉 JS 狀態 */
+table.table2 td {
+  border: 1px solid var(--border-strong);
+  text-align: center;
+  padding: 7px 4px;
+}
+
+/* ---------- 戰鬥 / 探測器信任 ---------- */
+
+#battleCanvasDiv {
+  position: relative;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+  margin: 0 auto 4px;
+  background-color: #7d7a72;
+  border-radius: 10px;
+}
+
+#battleInterfaceDiv {
+  position: absolute;
+  left: 28px;
+  top: 24px;
+  color: var(--ink);
+}
+
+#victoryDiv {
+  width: min(289px, calc(100vw - 96px));
+  margin-top: 10px;
+  text-align: center;
+  font-weight: 700;
+}
+
+/* JS 以 style.visibility 切換勝利字樣，故不預設 visibility */
+
+/* 兩張並排小卡片（原版 float 130px/150px） */
+#increaseProbeTrustDiv {
+  float: left;
+  width: calc(50% - 8px);
+  margin: 0 0 16px;
+  padding: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+}
+
+#increaseMaxTrustDiv {
+  float: left;
+  width: calc(50% - 8px);
+  margin: 0 0 16px 16px;
+  padding: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+}
+
+#increaseProbeTrustDiv .button2,
+#increaseMaxTrustDiv .button2 {
+  width: 100%;
+  white-space: normal;
+}
+
+/* ---------- 原版手機接管頁 ----------
+   原版在 ≤700px 隱藏遊戲、改推手機版 App。
+   繁中版改為響應式單欄直接玩，因此 #mobile 永遠不顯示；
+   以下 selector 全部保留（樣式照舊整理），只是不再被 media query 打開。 */
+
+#mobile {
+  display: none;
+  width: 100%;
+  height: 100vh;
+  margin-left: auto;
+  margin-right: auto;
+  font-family: var(--font-sans);
+  font-weight: 300;
+  background-image: linear-gradient(#444344, #ffffff 50%);
+}
+
+#mobile-content {
+  width: 70%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+#mobile-main-text {
+  font-size: 2.5vh;
+  margin-top: 3vh;
+  text-align: center;
+}
+
+#mobile-title img {
+  margin-top: 20vh;
+  width: 100%;
+}
+
+#mobile-badges {
+  margin-top: 3vh;
+  width: 80%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+#mobile-badges img {
+  margin-bottom: 1vh;
+}
+
+#apple_badge {
+  width: 100%;
+}
+
+#google_badge {
+  width: 114%;
+  margin-left: -7%;
+}
+
+#fake-android {
+  text-align: center;
+  width: 80%;
+  background-color: #d3d3d3;
+  padding: 10%;
+  border-radius: 10px;
+  font-size: 1.7vh;
+}
+
+#mobile-footer {
+  float: right;
+  margin-top: 5vh;
+  margin-bottom: 2vh;
+  margin-right: 2vh;
+}
+
+#mobile-footer a {
+  font-weight: 700;
+  color: black;
+}
+
+/* ---------- 響應式 ----------
+   ≤1080px：左右兩欄並排、右欄整寬落到下方。
+   ≤720px：單欄堆疊、按鈕加大到好點、無水平捲動。 */
+
+@media only screen and (max-width: 1080px) {
+  #leftColumn {
+    width: calc(50% - 8px);
+  }
+
+  #middleColumn {
+    width: calc(50% - 8px);
+  }
+
+  #rightColumn {
+    clear: both;
+    float: none;
+    width: 100%;
+    margin-left: 0;
+  }
+}
+
+@media only screen and (max-width: 720px) {
+  body {
+    margin: 0;
+    padding: 0;
+    font-size: 15.5px;
+  }
+
+  #page {
+    padding: 12px 12px 40px;
+  }
+
+  /* 手機直接玩遊戲，不再顯示原版接管頁 */
+  #mobile {
+    display: none;
+  }
+
+  #consoleDiv {
+    top: 8px;
+    padding: 12px 14px;
+    max-height: 168px;
+    border-radius: 12px;
+  }
+
+  /* 商店連結改回文件流，避免在窄螢幕壓住 console 文字 */
+  .shop {
+    position: static;
+    margin-bottom: 8px;
+    text-align: left;
+  }
+
+  #topDiv {
+    margin: 14px 2px 12px;
+  }
+
+  #prestigeDiv {
+    margin-left: 0;
+    white-space: normal;
+  }
+
+  #leftColumn,
+  #middleColumn,
+  #rightColumn {
+    float: none;
+    clear: both;
+    width: 100%;
+    margin-left: 0;
+  }
+
+  #creationDiv,
+  #wireProductionDiv,
+  #spaceDiv,
+  #businessDiv,
+  #manufacturingDiv,
+  #compDiv,
+  #projectsDiv,
+  #powerDiv,
+  #battleCanvasDiv,
+  #honorDiv,
+  #investmentEngineUpgrade,
+  #tournamentManagement,
+  .engine,
+  .engine2 {
+    padding: 14px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+  }
+
+  /* 觸控目標最小高度 44px */
+  .button2 {
+    min-height: 44px;
+    padding: 10px 14px;
+    font-size: 15px;
+  }
+
+  .button {
+    min-height: 52px;
+  }
+
+  #btnMakePaperclip {
+    min-height: 62px;
+    font-size: 19px;
+  }
+
+  .projectButton {
+    min-height: 72px;
+    padding: 14px;
+    font-size: 14px;
+  }
+
+  .projectButton > span {
+    font-size: 16px;
+  }
+
+  select {
+    min-height: 44px;
+  }
+
+  #probeDesignDiv .button2 {
+    min-width: 44px;
+  }
+
+  #increaseProbeTrustDiv,
+  #increaseMaxTrustDiv {
+    float: none;
+    width: 100%;
+    margin-left: 0;
+    margin-bottom: 12px;
+  }
+
+  #battleInterfaceDiv {
+    left: 24px;
+    top: 20px;
+  }
+
+  .toolTip .toolTipText,
+  .toolTip2 .toolTipText2,
+  .toolTip3 .toolTipText3 {
+    max-width: 72vw;
+  }
+
+  table.table1 {
+    font-size: 12px;
+  }
+}
+
+/* ---------- 減少動態 ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* 停用閃爍後游標保持可見（.pulsate 預設 opacity:0） */
+  .pulsate {
+    opacity: 1;
+  }
+
+  .projectButton:hover,
+  .button2:active,
+  .button:active {
+    transform: none;
+  }
+}
+
+/* 空的禮品店區塊不顯示（連結已移除） */
+.shop:empty { display: none; }
