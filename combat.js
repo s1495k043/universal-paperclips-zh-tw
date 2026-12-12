@@ -317,7 +317,7 @@ function checkForBattleEnd(){
             document.getElementById("battleResult").innerHTML = "敗北";
             document.getElementById("battleResultSign").innerHTML = "-";
             document.getElementById("honorAmount").innerHTML = battleLEFTSHIPS; 
-            document.getElementById("honorDisplay").innerHTML = Math.displayNumber(round(honor));
+            document.getElementById("honorDisplay").innerHTML = displayNumber(Math.round(honor));
             threnodyTitle = battleName;
             }
               
@@ -336,7 +336,7 @@ function checkForBattleEnd(){
               
             document.getElementById("battleResult").innerHTML = "勝利";
             document.getElementById("battleResultSign").innerHTML = "+";
-            document.getElementById("honorDisplay").innerHTML = Math.displayNumber(round(honor));  
+            document.getElementById("honorDisplay").innerHTML = displayNumber(Math.round(honor));  
               
             }              
         
