@@ -45,7 +45,7 @@ var battleEndTimer = 100;
 var masterBattleClock = 0;
 
 var honorCount = 0;
-var threnodyTitle = "Durenstein 1";
+var threnodyTitle = "杜倫施泰因 1";
 var bonusHonor = 0;
 var honorReward = 0;
 
@@ -62,7 +62,7 @@ function checkForBattles(){
     }
 }
 
-var battleNames = ["Aboukir", "Abensberg", "Acre", "Alba de Tormes", "la Albuera", "Algeciras Bay", "Amstetten", "Arcis-sur-Aube", "Aspern-Essling", "Jena-Auerstedt", "Arcole", "Austerlitz", "Badajoz", "Bailen", "la Barrosa", "Bassano", "Bautzen", "Berezina", "Bergisel", "Borodino", "Burgos", "Bucaco", "Cadiz", "Caldiero", "Castiglione", "Castlebar", "Champaubert", "Chateau-Thierry", "Copenhagen", "Corunna", "Craonne", "Dego", "Dennewitz", "Dresden", "Durenstein", "Eckmuhl", "Elchingen", "Espinosa de los Monteros", "Eylau", "Cape Finisterre", "Friedland", "Fuentes de Onoro", "Gevora River", "Gerona", "Hamburg", "Haslach-Jungingen", "Heilsberg", "Hohenlinden", "Jena-Auerstedt", "Kaihona", "Kolberg", "Landshut", "Leipzig", "Ligny", "Lodi", "Lubeck", "Lutzen", "Marengo", "Maria", "Medellin", "Medina de Rioseco", "Millesimo", "Mincio River", "Mondovi", "Montebello", "Montenotte", "Montmirail", "Mount Tabor", "The Nile", "Novi", "Ocana", "Cape Ortegal", "Orthez", "Pancorbo", "Piave River", "The Pyramids", "Quatre Bras", "Raab", "Raszyn", "Rivoli", "Rolica", "La Rothiere", "Rovereto", "Saalfeld", "Schongrabern", "Salamanca", "Smolensk", "Somosierra", "Talavera", "Tamames", "Trafalgar", "Trebbia", "Tudela", "Ulm", "Valls", "Valmaseda", "Valutino", "Vauchamps", "Vimeiro", "Vitoria", "Wagram", "Waterloo", "Wavre", "Wertingen", "Zaragoza"];
+var battleNames = ["阿布基爾", "阿本斯貝格", "阿克", "阿爾瓦德托梅斯", "拉阿爾布埃拉", "阿爾赫西拉斯灣", "阿姆施泰滕", "奧布河畔阿爾西", "阿斯佩恩-埃斯林", "耶拿-奧爾施泰特", "阿爾科萊", "奧斯特里茨", "巴達霍斯", "巴伊倫", "拉巴羅薩", "巴薩諾", "包岑", "別列津納", "貝格伊瑟爾", "博羅季諾", "布爾戈斯", "布薩科", "加的斯", "卡爾迪耶羅", "卡斯蒂利奧內", "卡斯爾巴爾", "尚波貝爾", "蒂耶里堡", "哥本哈根", "拉科魯尼亞", "克拉奧訥", "德戈", "登訥維茨", "德累斯頓", "杜倫施泰因", "埃克米爾", "埃爾欣根", "埃斯皮諾薩德洛斯蒙特羅斯", "埃勞", "菲尼斯特雷角", "弗里德蘭", "富恩特斯德奧尼奧羅", "熱沃拉河", "赫羅納", "漢堡", "哈斯拉赫-容金根", "海爾斯貝格", "霍恩林登", "耶拿-奧爾施泰特", "凱霍納", "科爾貝格", "蘭茨胡特", "萊比錫", "利尼", "洛迪", "呂貝克", "呂岑", "馬倫戈", "瑪麗亞", "麥德林", "梅迪納德里奧塞科", "米萊西莫", "明喬河", "蒙多維", "蒙特貝洛", "蒙特諾特", "蒙米賴伊", "他泊山", "尼羅河", "諾維", "奧卡尼亞", "奧特加爾角", "奧爾泰茲", "潘科爾沃", "皮亞韋河", "金字塔", "四臂村", "拉布", "拉申", "里沃利", "羅利薩", "拉羅蒂耶爾", "羅韋雷托", "薩爾費爾德", "申格拉本", "薩拉曼卡", "斯摩棱斯克", "索莫謝拉", "塔拉韋拉", "塔馬梅斯", "特拉法加", "特雷比亞", "圖德拉", "烏爾姆", "巴爾斯", "巴爾馬塞達", "瓦盧蒂諾", "沃尚", "維梅魯", "維多利亞", "瓦格拉姆", "滑鐵盧", "瓦夫爾", "韋爾廷根", "薩拉戈薩"];
 
 var battleNumbers = [];
 
