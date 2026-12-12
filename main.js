@@ -3117,35 +3117,35 @@ function updateStats(){
     
     if (milestoneFlag === 15 && dismantle ==0){
         clipsElement.innerHTML = "29,999,999,999,999,900,000,000,000,000,000,000,000,000,000,000,000,000,000";
-        clipCountCrunchedElement.innerHTML = "29.9 百恆河沙"
+        clipCountCrunchedElement.innerHTML = "2.99e55"
         }
     
     if (dismantle === 1){
         clipsElement.innerHTML = "29,999,999,999,999,999,999,999,999,999,999,999,999,000,000,000,000,000,000";
-        clipCountCrunchedElement.innerHTML = "29.9 百恆河沙"
+        clipCountCrunchedElement.innerHTML = "2.99e55"
         }
     
     if (dismantle === 2){
         clipsElement.innerHTML = "29,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,000,000,000";
-        clipCountCrunchedElement.innerHTML = "29.9 百恆河沙"
+        clipCountCrunchedElement.innerHTML = "2.99e55"
         }
     
     if (dismantle === 3){
         clipsElement.innerHTML = "29,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,900";
-        clipCountCrunchedElement.innerHTML = "29.9 百恆河沙"
+        clipCountCrunchedElement.innerHTML = "2.99e55"
         }
     
     if (dismantle >=4){
         
     if (finalClips<10){
         clipsElement.innerHTML = "29,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,"+"90"+finalClips;
-        clipCountCrunchedElement.innerHTML = "29.9 百恆河沙"
+        clipCountCrunchedElement.innerHTML = "2.99e55"
         } else if (finalClips>9 && finalClips<100) {
         clipsElement.innerHTML = "29,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,999,"+"9"+finalClips;
-        clipCountCrunchedElement.innerHTML = "29.9 百恆河沙"
+        clipCountCrunchedElement.innerHTML = "2.99e55"
         } else if (finalClips===100) {
         clipsElement.innerHTML = "30,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000";
-        clipCountCrunchedElement.innerHTML = "30.0 百恆河沙"
+        clipCountCrunchedElement.innerHTML = "3.00e55"
         }
     
     }
@@ -3182,6 +3182,7 @@ var incomeLastSecond;
 var sum;
 
 formatWithCommas = function(num, decimal) {
+    if (Math.abs(num) >= 10000000){return sciNotation(num, 2);}
     var hasDot = false;
     var base = num.toString();
     if (base.indexOf("e+") !== -1) {
@@ -3503,32 +3504,32 @@ function milestoneCheck(){
     
     if (milestoneFlag == 7 && Math.ceil(clips) >= 1000000000000){
         milestoneFlag = milestoneFlag + 1;
-        displayMessage("已製造一兆個迴紋針，耗時 " + timeCruncher(ticks));    
+        displayMessage("已製造 1.00e12 個迴紋針，耗時 " + timeCruncher(ticks));    
     } 
     
     if (milestoneFlag == 8 && Math.ceil(clips) >= 1000000000000000){
         milestoneFlag = milestoneFlag + 1;
-        displayMessage("已製造一千兆個迴紋針，耗時 " + timeCruncher(ticks));    
+        displayMessage("已製造 1.00e15 個迴紋針，耗時 " + timeCruncher(ticks));    
     } 
     
     if (milestoneFlag == 9 && Math.ceil(clips) >= 1000000000000000000){
         milestoneFlag = milestoneFlag + 1;
-        displayMessage("已製造一百京個迴紋針，耗時 " + timeCruncher(ticks));    
+        displayMessage("已製造 1.00e18 個迴紋針，耗時 " + timeCruncher(ticks));    
     } 
     
     if (milestoneFlag == 10 && Math.ceil(clips) >= 1000000000000000000000){
         milestoneFlag = milestoneFlag + 1;
-        displayMessage("已製造十垓個迴紋針，耗時 " + timeCruncher(ticks));    
+        displayMessage("已製造 1.00e21 個迴紋針，耗時 " + timeCruncher(ticks));    
     } 
     
     if (milestoneFlag == 11 && Math.ceil(clips) >= 1000000000000000000000000){
         milestoneFlag = milestoneFlag + 1;
-        displayMessage("已製造一秭個迴紋針，耗時 " + timeCruncher(ticks));    
+        displayMessage("已製造 1.00e24 個迴紋針，耗時 " + timeCruncher(ticks));    
     } 
     
     if (milestoneFlag == 12 && Math.ceil(clips) >= 1000000000000000000000000000){
         milestoneFlag = milestoneFlag + 1;
-        displayMessage("已製造一千秭個迴紋針，耗時 " + timeCruncher(ticks));    
+        displayMessage("已製造 1.00e27 個迴紋針，耗時 " + timeCruncher(ticks));    
     } 
     
     if (milestoneFlag == 13 && spaceFlag == 1){
@@ -3562,211 +3563,17 @@ function timeCruncher(t){
 }
 
 function numberCruncher(number, decimals){
-    var suffix = "";
     if (decimals == undefined){decimals = 2;}
-    var precision = decimals;
-    if (number>999999999999999999999999999999999999999999999999999){
-        number = number/1000000000000000000000000000000000000000000000000000;
-        suffix = "千極";
-    } else if (number>999999999999999999999999999999999999999999999999){
-        number = number/1000000000000000000000000000000000000000000000000;
-        suffix = "極";
-    } else if (number>999999999999999999999999999999999999999999999){
-        number = number/1000000000000000000000000000000000000000000000;
-        suffix = "十載";
-    } else if (number>999999999999999999999999999999999999999999){
-        number = number/1000000000000000000000000000000000000000000;
-        suffix = "百正";
-    } else if (number>999999999999999999999999999999999999999){
-        number = number/1000000000000000000000000000000000000000;
-        suffix = "千澗";
-    } else if (number>999999999999999999999999999999999999){
-        number = number/1000000000000000000000000000000000000;
-        suffix = "澗";
-    } else if (number>999999999999999999999999999999999){
-        number = number/1000000000000000000000000000000000;
-        suffix = "十溝";
-    } else if (number>999999999999999999999999999999){
-        number = number/1000000000000000000000000000000;
-        suffix = "百穰";
-    } else if (number>999999999999999999999999999){
-        number = number/1000000000000000000000000000;
-        suffix = "千秭";
-    } else if (number>999999999999999999999999){
-        number = number/1000000000000000000000000;
-        suffix = "秭";
-    } else if (number>999999999999999999999){
-        number = number/1000000000000000000000;
-        suffix = "十垓";
-    } else if (number>999999999999999999){
-        number = number/1000000000000000000;
-        suffix = "百京";
-    } else if (number>999999999999999){
-        number = number/1000000000000000;
-        suffix = "千兆";
-    } else if (number>999999999999){
-        number = number/1000000000000;
-        suffix = "兆";
-    } else if (number>999999999){
-        number = number/1000000000;
-        suffix = "十億";
-    } else if (number>999999){
-        number = number/1000000;
-        suffix = "百萬";
-    } else if (number>999){
-        number = number/1000;
-        suffix = "千";
-    }  else if (number<1000){
-        precision = 0;
-    }
-    return number.toFixed(precision) + " " + suffix;
+    if (Math.abs(number) >= 10000000){return sciNotation(number, decimals);}
+    if (Math.abs(number) < 1000){return formatWithCommas(Math.round(number), 0);}
+    return formatWithCommas(number, Number.isInteger(number) ? 0 : decimals);
 }
 
-
-var oneToTen = ["零", "一", "二", "三", "四", "五", "六", "七", "八", "九"],
-    elevenToNineteen = ['十', '十一', '十二', '十三', '十四', '十五', '十六', '十七', '十八', '十九'],
-    multipleOfTen = ['', '', '二十', '三十', '四十', '五十', '六十', '七十', '八十', '九十'],
-    placeValue = ["", "千", "百萬", "十億", "兆", "千兆", "百京", "十垓", "秭", "千秭", "百穰", "十溝", "澗", "千澗", "百正", "十載", "極", "千極", "百恆河沙", "十阿僧祇", "那由他", "千那由他", "百不可思議", "十無量大數", "萬無量大數", "千萬無量大數", "百億無量大數", "十兆無量大數", "京無量大數", "千京無量大數", "百垓無量大數", "十秭無量大數", "穰無量大數", "千穰無量大數", "百溝無量大數", "十澗無量大數", "正無量大數", "千正無量大數", "百載無量大數", "十極無量大數", "恆河沙無量大數", "千恆河沙無量大數", "百阿僧祇無量大數", "十那由他無量大數", "不可思議無量大數", "千不可思議無量大數", "百無量大數無量大數", "十萬無量大數無量大數", "億無量大數無量大數", "千億無量大數無量大數", "百兆無量大數無量大數", "十京無量大數無量大數", "垓無量大數無量大數", "千垓無量大數無量大數", "百秭無量大數無量大數", "十穰無量大數無量大數", "溝無量大數無量大數", "千溝無量大數無量大數", "百澗無量大數無量大數", "十正無量大數無量大數", "載無量大數無量大數", "千載無量大數無量大數", "百極無量大數無量大數", "十恆河沙無量大數無量大數", "阿僧祇無量大數無量大數", "千阿僧祇無量大數無量大數", "百那由他無量大數無量大數", "十不可思議無量大數無量大數", "無量大數無量大數無量大數", "千無量大數無量大數無量大數", "百萬無量大數無量大數無量大數", "十億無量大數無量大數無量大數", "兆無量大數無量大數無量大數", "千兆無量大數無量大數無量大數", "百京無量大數無量大數無量大數", "十垓無量大數無量大數無量大數", "秭無量大數無量大數無量大數", "千秭無量大數無量大數無量大數", "百穰無量大數無量大數無量大數", "十溝無量大數無量大數無量大數", "澗無量大數無量大數無量大數", "千澗無量大數無量大數無量大數", "百正無量大數無量大數無量大數", "十載無量大數無量大數無量大數", "極無量大數無量大數無量大數", "千極無量大數無量大數無量大數", "百恆河沙無量大數無量大數無量大數", "十阿僧祇無量大數無量大數無量大數", "那由他無量大數無量大數無量大數", "千那由他無量大數無量大數無量大數", "百不可思議無量大數無量大數無量大數", "十無量大數無量大數無量大數無量大數", "萬無量大數無量大數無量大數無量大數", "千萬無量大數無量大數無量大數無量大數", "百億無量大數無量大數無量大數無量大數", "十兆無量大數無量大數無量大數無量大數", "京無量大數無量大數無量大數無量大數", "千京無量大數無量大數無量大數無量大數", "百垓無量大數無量大數無量大數無量大數", "十秭無量大數無量大數無量大數無量大數", "穰無量大數無量大數無量大數無量大數"];
-
 function spellf(userInput) {
-    var numToWorkOn;
-    
-//        if (userInput === availableMatter)
-//        {
-//         console.log("_______");
-//         console.log(userInput);
-//        }
-    //create map for all unique names in numbering system
-
-
-    //To check if spell has been called as a function call :   spell(123)   window.spell(123)
-    
-    if (userInput < 0)
-    {
-        console.log("錯誤：數值小於 0");
-        return userInput.toString() ;
-    }
-    
-    if (typeof(userInput) == "number" || typeof(userInput) == "string") {
-        numToWorkOn = "" + userInput;
-    }
-    
-
-    //To check if spell has been called using a Number/String Object:   "123".spell()   123..spell() 
-    else if (typeof(this) == "object") {
-        numToWorkOn = this.toString();
-    }
-
-     else {
-        throw new Error("輸入無效");
-        return;
-    }
-    
-    if (numToWorkOn.indexOf("e+") !== -1) {
-    var splittedExponentNum = numToWorkOn.split("e+"),
-        exponent = splittedExponentNum[1],
-        str = '';
-        if (numToWorkOn.indexOf(".") !== -1){
-        numToWorkOn = splittedExponentNum[0].split(".");
-        exponent -= numToWorkOn[1].length;
-        numToWorkOn = numToWorkOn.join("");
-        }
-        else
-        {
-            numToWorkOn = splittedExponentNum[0];
-        }
-    while (exponent--) {
-        str = str + '0';
-        }
-        numToWorkOn = numToWorkOn + str;
-    }
-    else if (numToWorkOn.indexOf(".") !== -1)
-    {
-        var splittedDecimal = numToWorkOn.split(".");
-        var leftNum = splittedDecimal[0];
-        var rightNum = splittedDecimal[1];
-        numToWorkOn = leftNum;
-    }
-
-    //Put limit check on the program, placevalue map should be increased to increase capacity
-    if (numToWorkOn.length >= 303) {
-        throw new Error("數字超出範圍！");
-        return;
-    } else {
-        return convertToString(numToWorkOn);
-    }
-
-    //Recursie logic to break number into strings of length 3 each and recursively pronounce each
-    function convertToString(stringEquivalent) {
-        if (stringEquivalent == 0) {
-            return '0'
-        }
-
-        var result = '',
-            unitLookup = 0,
-            strLength = stringEquivalent.length;
-        for (var k = strLength; k > 0; k = k - 3) {
-            
-             if (k -3 <= 0) 
-                 {
-                var subStr = stringEquivalent.substring(k, k - 3);
-                pronounce = pronounceNum(subStr);
-                 
-            if (pronounce.toUpperCase() != 'zero') {
-                var num = Number(subStr + "." + stringEquivalent.substring(subStr.length, subStr.length + 2));
-                result = formatWithCommas(num, 1) + placeValue[unitLookup] + ' , '+ result;
-            }
-                 }
-            unitLookup++;
-        }
-        //to trim of the extra ", " from last
-        return result.substring(0,result.length-3)
-    }
-
-   //Determines the range of input and calls respective function
-    function pronounceNum(val) {
-        val = parseInt(val);
-        if (parseInt(val / 10) == 0) {
-            return numLessThan10(val);
-        } else if (parseInt(val / 100) == 0) {
-            return numLessThan99(val)
-        } else
-            return numLessThan1000(val);
-    }
-
-    //Pronounces any number less than 1000
-    function numLessThan1000(val) {
-        val = Number(val);
-        var hundredPlace = parseInt(val / 100),
-            result;
-        if (val % 100 == 0) {
-            result = oneToTen[hundredPlace] + "百";
-        } else {
-            result = oneToTen[hundredPlace] + "百" + numLessThan99(val % 100);
-        }
-        return result;
-    }
-
-    //Pronounces any number less than 99
-    function numLessThan99(val) {
-        val = Number(val);
-        var tenthPlace = parseInt(val / 10),
-            result;
-        if (tenthPlace !== 1) {
-            val % 10 ? (result = multipleOfTen[tenthPlace] + " " + numLessThan10(val % 10)) : (result = multipleOfTen[tenthPlace]);
-            return result;
-        } else {
-            result = elevenToNineteen[val % 10];
-            return result;
-        }
-    }
-
-    //Pronounces any number less than 10
-    function numLessThan10(val) {
-        val = Number(val);
-        return oneToTen[val];
-    };
-
+    var number = Number(userInput);
+    if (isNaN(number)){return String(userInput);}
+    if (Math.abs(number) >= 10000000){return sciNotation(number, 2);}
+    return formatWithCommas(Math.trunc(number), 0);
 }
 
 

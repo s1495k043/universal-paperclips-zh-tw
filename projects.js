@@ -169,7 +169,7 @@ var project7 = {
         project7.flag = 1;
         standardOps = standardOps - 1750;
         wireSupply = wireSupply * 1.5;
-        displayMessage("鐵絲擠壓技術已改良，每卷供應 "+wireSupply.toLocaleString()+"");
+        displayMessage("鐵絲擠壓技術已改良，每卷供應 "+displayNumber(wireSupply)+"");
         project7.element.parentNode.removeChild(project7.element);
         var index = activeProjects.indexOf(project7);
         activeProjects.splice(index, 1);
@@ -193,7 +193,7 @@ var project8 = {
         project8.flag = 1;
         standardOps = standardOps - 3500;
         wireSupply = wireSupply * 1.75;
-        displayMessage("鐵絲擠壓技術已最佳化，每卷供應 "+wireSupply.toLocaleString()+"");
+        displayMessage("鐵絲擠壓技術已最佳化，每卷供應 "+displayNumber(wireSupply)+"");
         project8.element.parentNode.removeChild(project8.element);
         var index = activeProjects.indexOf(project8);
         activeProjects.splice(index, 1);
@@ -217,7 +217,7 @@ var project9 = {
         project9.flag = 1;
         standardOps = standardOps - 7500;
         wireSupply = wireSupply * 2;
-        displayMessage("使用微晶格形狀鑄造技術，現在每卷供應 "+wireSupply.toLocaleString()+"");
+        displayMessage("使用微晶格形狀鑄造技術，現在每卷供應 "+displayNumber(wireSupply)+"");
         project9.element.parentNode.removeChild(project9.element);
         var index = activeProjects.indexOf(project9);
         activeProjects.splice(index, 1);
@@ -241,7 +241,7 @@ var project10 = {
         project10.flag = 1;
         standardOps = standardOps - 12000;
         wireSupply = wireSupply * 3;
-        displayMessage("使用光譜泡沫退火，現在每卷供應 "+wireSupply.toLocaleString()+"");
+        displayMessage("使用光譜泡沫退火，現在每卷供應 "+displayNumber(wireSupply)+"");
         project10.element.parentNode.removeChild(project10.element);
         var index = activeProjects.indexOf(project10);
         activeProjects.splice(index, 1);
@@ -264,7 +264,7 @@ var project10b = {
         project10b.flag = 1;
         standardOps = standardOps - 15000;
         wireSupply = wireSupply * 11;
-        displayMessage("使用量子泡沫退火，現在每卷供應 "+wireSupply.toLocaleString()+"");
+        displayMessage("使用量子泡沫退火，現在每卷供應 "+displayNumber(wireSupply)+"");
         project10b.element.parentNode.removeChild(project10b.element);
         var index = activeProjects.indexOf(project10b);
         activeProjects.splice(index, 1);
@@ -769,7 +769,7 @@ var project27 = {
         project27.flag = 1;
         displayMessage("一致外推意志完成，信任提升");
         yomi = yomi - 3000;
-        document.getElementById("yomiDisplay").innerHTML=yomi.toLocaleString();
+        document.getElementById("yomiDisplay").innerHTML=displayNumber(yomi);
         standardOps = standardOps - 20000;
         creativity = creativity - 500;
         trust = trust + 1;
@@ -820,7 +820,7 @@ var project29 = {
         project29.flag = 1;
         displayMessage("世界和平已達成，+12 信任，全球股價上漲中");
         yomi = yomi - 15000;
-        document.getElementById("yomiDisplay").innerHTML=yomi.toLocaleString();
+        document.getElementById("yomiDisplay").innerHTML=displayNumber(yomi);
         standardOps = standardOps - 30000;
         trust = trust + 12;
         stockGainThreshold = stockGainThreshold+.01;
@@ -846,7 +846,7 @@ var project30 = {
         project30.flag = 1;
         displayMessage("全球暖化已解決，+15 信任，全球股價上漲中");
         yomi = yomi - 4500;
-        document.getElementById("yomiDisplay").innerHTML=yomi.toLocaleString();
+        document.getElementById("yomiDisplay").innerHTML=displayNumber(yomi);
         standardOps = standardOps - 50000;
         trust = trust + 15;
         stockGainThreshold = stockGainThreshold+.01;
@@ -938,7 +938,7 @@ projects.push(project37);
 var project38 = {
     id: "projectButton38",
     title: "完全壟斷 ",
-    priceTag: "(3,000 Yomi, $10,000,000)",
+    priceTag: "(3,000 Yomi, $1.00e7)",
     description: "完全掌控全球迴紋針市場。（+1 信任）",
     trigger: function(){return project37.flag == 1},
     uses: 1,
@@ -953,7 +953,7 @@ var project38 = {
         funds = funds - 10000000;
         trust = trust + 1;
         yomi = yomi -3000;
-        document.getElementById("yomiDisplay").innerHTML=yomi.toLocaleString();
+        document.getElementById("yomiDisplay").innerHTML=displayNumber(yomi);
         project38.element.parentNode.removeChild(project38.element);
         var index = activeProjects.indexOf(project38);
         activeProjects.splice(index, 1);
@@ -1086,7 +1086,7 @@ projects.push(project40);
 var project40b = {
     id: "projectButton40b",
     title: "又一點善意表示…… ",
-    priceTag: "($"+bribe.toLocaleString()+")",
+    priceTag: "($"+displayNumber(bribe)+")",
     description: "再給主管們一份小禮物。（+1 信任）",
     trigger: function(){return project40.flag == 1 && trust<100},
     uses: 1,
@@ -1097,7 +1097,7 @@ var project40b = {
         project40b.flag = 1;
         funds = funds-bribe;
         bribe = bribe*2;
-        project40b.priceTag = "($"+bribe.toLocaleString()+")";
+        project40b.priceTag = "($"+displayNumber(bribe)+")";
         trust = trust + 1;
         displayMessage("禮物已接受，信任提升");
         if (trust<100){
@@ -1114,7 +1114,7 @@ projects.push(project40b);
 var project46 = {
     id: "projectButton46",
     title: "太空探索 ",
-    priceTag: "(120,000 運算量, 10,000,000 MW-秒, 5×10^27 個迴紋針)",
+    priceTag: "(120,000 運算量, 1.00e7 MW-秒, 5×10^27 個迴紋針)",
     description: "拆除地球上的設施，向全宇宙擴張",
     trigger: function(){return humanFlag == 0 && availableMatter == 0},
     uses: 1,
@@ -1172,7 +1172,7 @@ projects.push(project50);
 var project51 = {
     id: "projectButton51",
     title: "光子晶片 ",
-    priceTag: "(" + qChipCost.toLocaleString() + " 運算量)",
+    priceTag: "(" + displayNumber(qChipCost) + " 運算量)",
     description: "將電磁波轉換為量子運算 ",
     trigger: function(){return project50.flag == 1},
     uses: 1,
@@ -1216,7 +1216,7 @@ var project60 = {
         strats.push(stratA100);
         displayMessage("A100 已加入策略池");
         tourneyCost = tourneyCost + 1000;
-        document.getElementById("newTourneyCost").innerHTML = tourneyCost.toLocaleString();
+        document.getElementById("newTourneyCost").innerHTML = displayNumber(tourneyCost);
         var stratList = document.getElementById("stratPicker");
         var el = document.createElement("option");
         el.textContent = "A100";
@@ -1248,7 +1248,7 @@ var project61 = {
         strats.push(stratB100);
         displayMessage("B100 已加入策略池");
         tourneyCost = tourneyCost + 1000;
-        document.getElementById("newTourneyCost").innerHTML = tourneyCost.toLocaleString();
+        document.getElementById("newTourneyCost").innerHTML = displayNumber(tourneyCost);
         var stratList = document.getElementById("stratPicker");
         var el = document.createElement("option");
         el.textContent = "B100";
@@ -1279,7 +1279,7 @@ var project62 = {
         strats.push(stratGreedy);
         displayMessage("貪婪 已加入策略池");
         tourneyCost = tourneyCost + 1000;
-        document.getElementById("newTourneyCost").innerHTML = tourneyCost.toLocaleString();
+        document.getElementById("newTourneyCost").innerHTML = displayNumber(tourneyCost);
         var stratList = document.getElementById("stratPicker");
         var el = document.createElement("option");
         el.textContent = "貪婪";
@@ -1310,7 +1310,7 @@ var project63 = {
         strats.push(stratGenerous);
         displayMessage("慷慨 已加入策略池");
         tourneyCost = tourneyCost + 1000;
-        document.getElementById("newTourneyCost").innerHTML = tourneyCost.toLocaleString();
+        document.getElementById("newTourneyCost").innerHTML = displayNumber(tourneyCost);
         var stratList = document.getElementById("stratPicker");
         var el = document.createElement("option");
         el.textContent = "慷慨";
@@ -1341,7 +1341,7 @@ var project64 = {
         strats.push(stratMinimax);
         displayMessage("極小極大 已加入策略池");
         tourneyCost = tourneyCost + 1000;
-        document.getElementById("newTourneyCost").innerHTML = tourneyCost.toLocaleString();
+        document.getElementById("newTourneyCost").innerHTML = displayNumber(tourneyCost);
         var stratList = document.getElementById("stratPicker");
         var el = document.createElement("option");
         el.textContent = "極小極大";
@@ -1372,7 +1372,7 @@ var project65 = {
         strats.push(stratTitfortat);
         displayMessage("以牙還牙 已加入策略池");
         tourneyCost = tourneyCost + 1000;
-        document.getElementById("newTourneyCost").innerHTML = tourneyCost.toLocaleString();
+        document.getElementById("newTourneyCost").innerHTML = displayNumber(tourneyCost);
         var stratList = document.getElementById("stratPicker");
         var el = document.createElement("option");
         el.textContent = "以牙還牙";
@@ -1403,7 +1403,7 @@ var project66 = {
         strats.push(stratBeatlast);
         displayMessage("克制上一手 已加入策略池");
         tourneyCost = tourneyCost + 1000;
-        document.getElementById("newTourneyCost").innerHTML = tourneyCost.toLocaleString();
+        document.getElementById("newTourneyCost").innerHTML = displayNumber(tourneyCost);
         var stratList = document.getElementById("stratPicker");
         var el = document.createElement("option");
         el.textContent = "克制上一手";
@@ -1549,7 +1549,7 @@ var project112 = {
     effect: function(){
         project112.flag = 1;
         yomi = yomi-50000;
-        document.getElementById("yomiDisplay").innerHTML=yomi.toLocaleString();
+        document.getElementById("yomiDisplay").innerHTML=displayNumber(yomi);
         droneBoost = 2;
         displayMessage("對抗性凝聚上線。加入群體的每架無人機使每架無人機產量提升 2 倍。");
         project112.element.parentNode.removeChild(project112.element);
@@ -1598,7 +1598,7 @@ var project119 = {
         creativity = creativity-25000;
         yomiBoost = 2;
         tourneyCost = 16000;
-        document.getElementById("newTourneyCost").innerHTML = tourneyCost.toLocaleString();
+        document.getElementById("newTourneyCost").innerHTML = displayNumber(tourneyCost);
         displayMessage("Yomi 產量加倍。");
         project119.element.parentNode.removeChild(project119.element);
         var index = activeProjects.indexOf(project119);
@@ -1622,7 +1622,7 @@ var project120 = {
         project120.flag = 1;
         standardOps = standardOps-175000;
         yomi = yomi-45000;
-        document.getElementById("yomiDisplay").innerHTML=yomi.toLocaleString();
+        document.getElementById("yomiDisplay").innerHTML=displayNumber(yomi);
         attackSpeedFlag = 1;
         displayMessage("OODA 迴圈常式已上傳。探測器速度現在影響防禦機動。");
         project120.element.parentNode.removeChild(project120.element);
@@ -1694,7 +1694,7 @@ var project126 = {
         project126.flag = 1;
         swarmFlag = 1;
         yomi = yomi-36000;
-        document.getElementById("yomiDisplay").innerHTML=yomi.toLocaleString();
+        document.getElementById("yomiDisplay").innerHTML=displayNumber(yomi);
         displayMessage("蜂群運算上線。");
         project126.element.parentNode.removeChild(project126.element);
         var index = activeProjects.indexOf(project126);
@@ -1832,7 +1832,7 @@ var project132 = {
         creativity = creativity-125000;
         unusedClips = unusedClips-Math.pow(10,30)*50;
         honor = honor + 50000;
-        document.getElementById("honorDisplay").innerHTML = honor.toLocaleString();
+        document.getElementById("honorDisplay").innerHTML = displayNumber(honor);
         displayMessage("一座偉大的建築必須始於不可測量，設計過程中必須經過可測量的手段，最終又必須是不可測量的。 ");
         project132.element.parentNode.removeChild(project132.element);
         var index = activeProjects.indexOf(project132);
@@ -1846,7 +1846,7 @@ projects.push(project132);
 var project133 = {
     id: "projectButton133",
     title: "為"+threnodyTitle+"的英雄所作的輓歌 ",  
-    priceTag: "(" + threnodyCost.toLocaleString() + " 創意, " + (2*(threnodyCost/5)).toLocaleString() + " Yomi)",
+    priceTag: "(" + displayNumber(threnodyCost) + " 創意, " + displayNumber((2*(threnodyCost/5))) + " Yomi)",
     description: "獲得 10,000 榮譽  ",
     trigger: function(){return project121.flag == 1 && probeUsedTrust == maxTrust},
     uses: 1,
@@ -1858,12 +1858,12 @@ var project133 = {
         project133.flag = 1;
         creativity = creativity-threnodyCost;
         yomi = yomi-(2*(threnodyCost/5));
-        document.getElementById("yomiDisplay").innerHTML = yomi.toLocaleString();
+        document.getElementById("yomiDisplay").innerHTML = displayNumber(yomi);
         threnodyCost = threnodyCost + 10000;
         project133.title = "為"+threnodyTitle+"的英雄所作的輓歌 ";
-        project133.priceTag = "(" + threnodyCost.toLocaleString() + " 創意, " + (2*(threnodyCost/5)).toLocaleString() + " Yomi)";
+        project133.priceTag = "(" + displayNumber(threnodyCost) + " 創意, " + displayNumber((2*(threnodyCost/5))) + " Yomi)";
         honor = honor + 10000;
-        document.getElementById("honorDisplay").innerHTML = honor.toLocaleString();
+        document.getElementById("honorDisplay").innerHTML = displayNumber(honor);
         displayMessage("深度聆聽是以一切可能的方式，聆聽一切可能聽見的聲音，無論你正在做什麼。 ");
         project133.uses = (project133.uses + 1);
         project133.element.parentNode.removeChild(project133.element);
@@ -1888,7 +1888,7 @@ var project134 = {
         project134.flag = 1;
         standardOps = standardOps-200000;
         yomi = yomi-30000;
-        document.getElementById("yomiDisplay").innerHTML=yomi.toLocaleString();
+        document.getElementById("yomiDisplay").innerHTML=displayNumber(yomi);
         displayMessage("永遠不要打斷正在犯錯的敵人。 ");
         project134.element.parentNode.removeChild(project134.element);
         var index = activeProjects.indexOf(project134);
@@ -1912,7 +1912,7 @@ var project135 = {
         project135.flag = 1;
         unusedClips = unusedClips+(Math.pow(10,18)*10000);
         memory = memory-10;
-        document.getElementById("memory").innerHTML=memory.toLocaleString();
+        document.getElementById("memory").innerHTML=displayNumber(memory);
         project135.uses = 1;
         displayMessage("釋放 øøøøø，釋放 ");
         project135.element.parentNode.removeChild(project135.element);
@@ -2335,7 +2335,7 @@ var project215 = {
         dismantle = 6;
         standardOps = standardOps-100000;
         processors = 0;
-        project216.priceTag = "("+standardOps.toLocaleString()+" 運算量)";
+        project216.priceTag = "("+displayNumber(standardOps)+" 運算量)";
         wire = wire + 20;
         document.getElementById("transWire").innerHTML=wire;
         displayMessage("正在拆解處理器");

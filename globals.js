@@ -1,3 +1,27 @@
+// 數字呈現：絕對值 >= 10,000,000（千萬）用科學記號，其餘用千分位
+function sciNotation(number, decimals){
+    if (decimals == undefined){decimals = 2;}
+    if (!isFinite(number)){return String(number);}
+    var sign = number < 0 ? "-" : "";
+    var abs = Math.abs(number);
+    var exponent = Math.floor(Math.log10(abs));
+    var mantissa = abs / Math.pow(10, exponent);
+    var rounded = mantissa.toFixed(decimals);
+    if (parseFloat(rounded) >= 10){
+        exponent += 1;
+        rounded = (mantissa / 10).toFixed(decimals);
+    }
+    return sign + rounded + "e" + exponent;
+}
+
+function displayNumber(number, decimals){
+    if (decimals == undefined){decimals = 0;}
+    if (Math.abs(number) >= 10000000){return sciNotation(number, 2);}
+    var parts = Number(number).toFixed(decimals).split(".");
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return parts.join(".");
+}
+
 var clips = 0;
 var unusedClips = 0;
 var clipRate = 0;
